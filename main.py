@@ -7,7 +7,7 @@ RECIPE = (
     "T:5 orange,4 mandarin,5 FCF bergamot,3 orange blossom;"
     "H:5 Turkish rose,4 jasmine,3 ylang ylang,2 mimosa;"
     "B:6 patchouli,5 white musk,3 vanilla,2 vetiver,2 tonka,1 opoponax. "
-    "Age 4w dark, shake daily for warm amber. Patch-test; flammable"
+    "Macerate 4w dark, filter. Warm amber. Patch-test; flammable."
 )
 
 
