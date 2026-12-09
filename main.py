@@ -1,20 +1,21 @@
-import os
 from pathlib import Path
 
+OUTPUT_PATH = Path("/output/entry.txt")
+
 RECIPE = (
-    "Madam Moiselle DIY (15ml 95% ethanol, drops):\n"
-    "Top: 4 orange, 3 mandarin, 5 FCF bergamot, 2 orange blossom\n"
-    "Heart: 5 Turkish rose, 2 jasmine, 2 ylang ylang, 2 mimosa\n"
-    "Base: 5 patchouli, 3 white musk, 3 vanilla, 2 vetiver, 1 tonka, 1 opoponax\n"
-    "Macerate 4wk dark. Patch-test; flammable."
+    "Madam Moiselle DIY: mix 15ml 95% ethanol+drops "
+    "T:5 orange,4 mandarin,5 FCF bergamot,3 orange blossom;"
+    "H:5 Turkish rose,4 jasmine,3 ylang ylang,2 mimosa;"
+    "B:6 patchouli,5 white musk,3 vanilla,2 vetiver,2 tonka,1 opoponax. "
+    "Age 4w dark, shake daily for warm amber. Patch-test; flammable"
 )
 
 
 def main() -> None:
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    output_dir.mkdir(parents=True, exist_ok=True)
-    entry_path = output_dir / "entry.txt"
-    entry_path.write_text(RECIPE, encoding="utf-8")
+    text = RECIPE.strip()
+    assert 1 <= len(text) <= 280, f"Recipe length out of bounds: {len(text)}"
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_PATH.write_text(text, encoding="utf-8")
 
 
 if __name__ == "__main__":
